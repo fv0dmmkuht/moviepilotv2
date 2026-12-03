@@ -72,7 +72,7 @@ class SiteChain(ChainBase):
         """
         userdata: SiteUserData = self.run_module("refresh_userdata", site=site)
         if userdata:
-            SiteOper().update_userdata(domain=site_key(site.get("domain")),
+            SiteOper().update_userdata(domain=site_key(site.get("url") or site.get("domain")),
                                        name=site.get("name"),
                                        payload=userdata.model_dump())
             # 发送事件
